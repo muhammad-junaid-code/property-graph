@@ -1,0 +1,5 @@
+TASK.md
+PROJECT_GUIDE.md
+data/
+graph.ttl
+__pycache__/

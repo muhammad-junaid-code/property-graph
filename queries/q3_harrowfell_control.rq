@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/schema/>
+
+SELECT (COUNT(DISTINCT ?property) AS ?total)
+WHERE {
+  ?group ex:name "Harrowfell Group" .
+  ?property ex:landlord/ex:ownedBy* ?group .
+}

@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/schema/>
+
+SELECT (COUNT(?property) AS ?total)
+WHERE {
+  ?property a ex:Property .
+  FILTER NOT EXISTS { ?property ex:rating ?rating }
+}

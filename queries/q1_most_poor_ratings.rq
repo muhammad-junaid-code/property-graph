@@ -1,0 +1,29 @@
+PREFIX ex: <http://example.org/schema/>
+
+SELECT ?landlord ?total
+WHERE {
+  {
+    SELECT (MAX(?count) AS ?most)
+    WHERE {
+      SELECT ?other (COUNT(?home) AS ?count)
+      WHERE {
+        ?home ex:landlord ?other ;
+              ex:rating ?grade .
+        FILTER (?grade IN ("E", "F", "G"))
+      }
+      GROUP BY ?other
+    }
+  }
+  {
+    SELECT ?company (COUNT(?property) AS ?total)
+    WHERE {
+      ?property ex:landlord ?company ;
+                ex:rating ?rating .
+      FILTER (?rating IN ("E", "F", "G"))
+    }
+    GROUP BY ?company
+  }
+  FILTER (?total = ?most)
+  ?company ex:name ?landlord .
+}
+ORDER BY ?landlord
